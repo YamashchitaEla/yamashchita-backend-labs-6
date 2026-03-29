@@ -1,0 +1,21 @@
+components:
+  securitySchemes:
+    keycloakClientCredentials:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: http://localhost:8080/realms/YourRealm/protocol/openid-connect/token
+          scopes:
+            SubscriberApiViewer: read subscribers
+            SubscriberApiWriter: write subscribers
+    keycloakAuthCode:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: http://localhost:8080/realms/YourRealm/protocol/openid-connect/auth
+          tokenUrl: http://localhost:8080/realms/YourRealm/protocol/openid-connect/token
+          scopes:
+            SubscriberApiViewer: read subscribers
+            SubscriberApiWriter: write subscribers
+security:
+  - keycloakClientCredentials: []
